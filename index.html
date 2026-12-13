@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam Message Checker (browser-only) | FarSec</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#0f172a}
+textarea{width:100%;font:inherit;padding:.6rem}
+button{font:inherit;padding:.5rem 1rem;margin:.5rem .5rem 0 0;cursor:pointer}
+.tool-result{margin-top:1rem}
+.note{color:#475569;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Scam Message Checker</h1>
+<p>Paste an SMS, WhatsApp or email message. The check runs inside your browser; nothing is sent, saved or logged.</p>
+<form id="scam-form" novalidate>
+  <label for="scam-text"><strong>Paste the message here</strong></label>
+  <textarea id="scam-text" rows="6" maxlength="5000" spellcheck="false"></textarea>
+  <button type="submit">Check this message</button>
+  <button type="button" id="scam-clear">Clear</button>
+</form>
+<div id="scam-result" class="tool-result" tabindex="-1" aria-live="polite"></div>
+<h2>Examples</h2>
+<p id="ex1">Your parcel from the courier company is on hold because the address is incomplete. Update within 24 hours or it will be returned: https://parcel-redelivery-pk.top/track</p>
+<button type="button" data-example="ex1">Check this example</button>
+<p id="ex2">Salam, maine galti se aap ke number par 6 digit code bhej diya hai. Please wo code mujhe bata dein, urgent hai.</p>
+<button type="button" data-example="ex2">Check this example</button>
+<p class="note">A tool can miss new tricks. When in doubt, don't act, and verify by phone on a number you already trust.
+Full version with Urdu guidance: <a href="https://farsec.com.pk/scam-checker.html">FarSec Scam Checker</a>.</p>
+<script src="scam.js"></script>
+</body>
+</html>

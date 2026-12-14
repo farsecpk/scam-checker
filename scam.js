@@ -15,7 +15,7 @@
     ['code-ask', 5, 'otp', /(?:share|send|bhej\w*|forward|bata\w*|tell|read\s+out|reply\s+with|provide|give)\W+(?:\S+\W+){0,4}?(?:otp|code|pin|password)|(?:otp|code|pin|password)\W+(?:\S+\W+){0,4}?(?:share|send|bhej\w*|forward|bata\w*|tell|reply|provide|de\s?d[oei]i?n?)\b|(?:کوڈ|پن|او ٹی پی)[^۔.!?]{0,30}(?:بھیج|بتا|شیئر|دیں)/gi,
       'Asks you to send or read out a code, PIN or password. No bank, courier, government office or app ever needs your code.', { neg: true }],
     ['wa-code', 4, 'whatsapp', /whatsapp\s+(?:verification\s+)?code|(?:6|six)[\s-]?digit|galti\s+se|ghalti\s+se|by\s+mistake|mistakenly\s+sent|wrong\s+number/gi,
-      'Typical WhatsApp takeover wording: a "6-digit code sent by mistake". Whoever gets that code takes over your WhatsApp.'],
+      'Typical WhatsApp takeover wording: a "6-digit code sent by mistake". Whoever gets that code takes over your WhatsApp.', { notNear: /paise|paisay|pese|raqam|rupay|rupees|money|amount|transfer|easy\s?paisa|jazz\s?cash|balance|پیسے|رقم/i }],
     ['card', 4, 'bank', /card\s+(?:number|details|no\b)|cvv|cvc|expiry\s+date|atm\s+pin|\bpin\s+code|internet\s+banking\s+password|online\s+banking\s+(?:password|login)/gi,
       'Asks for card details, a PIN or a banking password. Your bank already has these and will never ask for them.', { neg: true }],
     ['id', 2, 'id', /\bcnic\b|shanakhti|id\s+card\s+(?:number|photo|copy|picture)|emirates\s+id|iqama|national\s+id|شناختی/gi,
@@ -50,8 +50,34 @@
       'Claims to be your boss or says they cannot talk. Call them back on the number you already have before doing anything.'],
     ['secret', 3, 'secret', /don'?t\s+tell\s+(?:anyone|anybody)|do\s+not\s+tell\s+(?:anyone|anybody)|keep\s+(?:this|it)\s+(?:confidential|secret|between\s+us|quiet)|between\s+us|kisi\s+ko\s+(?:mat|na|nahi)\s+bata\w*|raaz\s+(?:rakh|mein)|کسی\s+کو\s+(?:نہ|مت)\s+بتا/gi,
       'Asks you to keep it secret. Secrecy stops you from checking with someone who would spot the scam.', { notNear: /otp|code|pin|password|کوڈ/i }],
-    ['job', 3, 'job', /work\s+from\s+home|ghar\s+(?:baithe|bethe|baith\s+kar)|part[\s-]?time\s+job|online\s+job|daily\s+(?:earning|income|profit)|earn\s+(?:rs\.?|pkr|aed|sar|\$)?\s?\d|per\s+day\s+(?:earn|income)|like\s+(?:and|&)\s+(?:earn|subscribe)|youtube\s+(?:videos?\s+)?like|telegram\s+(?:group|channel)|\bt\.me\/|investment\s+plan|double\s+(?:your\s+)?money|guaranteed\s+(?:profit|returns?)|گھر\s+بیٹھے/gi,
-      'Promises easy money: paid likes, tasks, a Telegram group or guaranteed profit. Real jobs do not pay for likes or charge you to join.'],
+    ['job', 3, 'job', /work\s+from\s+home|ghar\s+(?:baithe|bethe|baith\s+kar)|part[\s-]?time\s+job|online\s+job|daily\s+(?:earning|income)|earn\s+(?:rs\.?|pkr|aed|sar|\$)?\s?\d|per\s+day\s+(?:earn|income)|like\s+(?:and|&)\s+(?:earn|subscribe)|youtube\s+(?:videos?\s+)?like|telegram\s+(?:group|channel)|\bt\.me\/|گھر\s+بیٹھے/gi,
+      'Promises easy money: paid likes, tasks or a Telegram group. Real jobs do not pay for likes or charge you to join.'],
+    ['wrong-transfer', 4, 'reversal', /(?:galti|ghalti|ghalati|by\s+mistake|mistakenly|wrongly|accidentally|غلطی)[\s\S]{0,50}?(?:paise|paisay|pese|raqam|rupay|rupees|money|amount|transfer\w*|easy\s?paisa|jazz\s?cash|balance|پیسے|رقم)|(?:paise|paisay|pese|raqam|money|amount|پیسے|رقم)[\s\S]{0,50}?(?:galti|ghalti|by\s+mistake|mistakenly|wrongly|غلطی)|screenshot\s+(?:dekh|check|bhej)\w*/gi,
+      'Says money reached you "by mistake" and asks for it back. Fake transfer SMS and screenshots are used to trick people into sending their own money.'],
+    ['safe-acct', 4, 'safeacct', /safe\s+account|secure\s+account|(?:move|transfer|shift)\s+(?:your\s+)?(?:money|funds|balance)\s+(?:to|into)|head\s+office\s+se|helpline\s+se\s+(?:call|bol)\w*|fraud\s+department|calling\s+from\s+(?:the\s+|your\s+)?(?:bank|head\s+office|helpline)|محفوظ\s+اکاؤنٹ/gi,
+      'Asks you to move money to a "safe account" or claims to call from a bank helpline or head office. Banks never ask you to move your money to protect it.'],
+    ['remote-app', 4, 'remote', /(?:install|download|open|run|chala\w*|laga\w*|khol\w*|daal\w*)\W+(?:\S+\W+){0,3}?(?:any\s?desk|team\s?viewer|quick\s?support|rust\s?desk|airdroid)|(?:any\s?desk|team\s?viewer|quick\s?support|rust\s?desk|airdroid)\W+(?:\S+\W+){0,3}?(?:install|download|id\b|code|number|address|bhej\w*|bata\w*)|screen\s+share\s+kar\w*|share\s+your\s+screen|give\s+(?:us\s+)?remote\s+access/gi,
+      'Asks you to install a remote-access or screen-sharing app. With it, the caller can see your codes and move your money.'],
+    ['family-money', 3, 'family', /\b(?:ammi|ammy|amma|abbu|abba|bhai|bhaiya|baji|behen|mom|dad|mama|papa|khala|phuppo|chachu)\b[\s\S]{0,80}?(?:paise|paisay|pese|raqam|money|rupay|rs\.?\s?[\d,]+)[\s\S]{0,30}?(?:bhej\s?d[oe]\b|bhejo|bhej\s+dein|chahiye|send\s+(?:me|it)|transfer\s+kar\s+d[oe])|(?:mera|ye\s+mera|this\s+is\s+my)\s+(?:naya|new)\s+number|kal\s+wapi?s\s+(?:kar|de)\s+d(?:unga|ungi|oon\w*)|return\s+it\s+tomorrow|یہ\s+میرا\s+نیا\s+نمبر/gi,
+      'A "family member" on a new number asks for money. Hacked or fake family accounts are a common trick.'],
+    ['family-emergency', 4, 'emergency', /\b(?:beta|beti|bhai|son|daughter|brother|husband|shohar|بیٹا|بیٹی|بھائی)[\s\S]{0,60}?(?:arrest\w*|pakar\s?li\w*|pakar\s?liya|pakr\w*|giraftar|thane\s+mein|thana|custody|kidnap\w*|aghwa|hamare\s+paas|پکڑ|تھان|اغوا|گرفتار)|\b(?:beta|beti|bhai|son|daughter|brother|husband|shohar)[\s\S]{0,60}?(?:accident|hadsa|hospital|حادث)[\s\S]{0,60}?(?:paise|raqam|money|bhej\w*|send|transfer|پیسے)|chai\s+pani|phone\s+band\s+mat|don'?t\s+hang\s+up|ghar\s+walo[n]?\s+ko\s+mat\s+bata\w*|گھر\s+والوں\s+کو\s+(?:مت|نہ)\s+بتا/gi,
+      'Says a relative is arrested, kidnapped or in an accident and money is needed now. Hang up and call the relative yourself; these calls often use a cloned voice.'],
+    ['loan', 3, 'loan', /bila\s+sood|interest[\s-]free\s+loan|instant\s+loan|loan\s+(?:approve\w*|manzoor|sanctioned|without)|\bqarz(?:a|e)?\b|loan\s+app|بلا\s+سود|قرض/gi,
+      'Offers an easy or interest-free loan. Loans that ask for a fee first, or come through unknown apps, are a common scam.'],
+    ['apk', 4, 'apk', /\b[\w-]+\.apk\b|\bapk\b\s+(?:download|install)|download\s+(?:the\s+|this\s+)?apk/gi,
+      'Asks you to install an app from an .apk file or link. Apps from outside the official stores can read your SMS codes and empty your accounts.'],
+    ['invest', 4, 'invest', /pakka\s+(?:munafa|profit)|rozana\s+(?:profit|munafa)|daily\s+profit|guaranteed\s+(?:profit|returns?|income)|paisa\s+double|paise\s+double|double\s+(?:your\s+)?(?:money|investment)|investment\s+plan|stock\s+group|trading\s+(?:app|group|platform)|(?:vip|forex|crypto)\s+signals?|referral\s+bonus|یقینی\s+منافع|روزانہ\s+منافع|سرمایہ\s+کاری/gi,
+      'Promises guaranteed or daily profit, or invites you to a trading or stock group. No real investment can guarantee profit.'],
+    ['visa-job', 4, 'visa', /visa\s+(?:available|lag\w*|fee|processing|guaranteed|confirm\w*)|work\s+visa|visit\s+visa\s+(?:pe|par|on)\s+(?:kaam|work)|protector\s+fee|passport\s+(?:jama|bhej\w*|send|submit|copy)|(?:job|naukri)\s+(?:pakki|confirmed|guaranteed)|no\s+interview|interview\s+ki\s+zaroo?rat\s+nahi|bahar\s+(?:ki\s+)?naukri|abroad\s+job|ویزا|پاسپورٹ/gi,
+      'Offers an overseas job or visa against a fee. Fake visa agents take the fee and the passport and disappear.'],
+    ['scheme', 4, 'scheme', /(?:muft|free)\s+(?:laptop|solar|tablet|bike|ration)|laptop\s+scheme|solar\s+(?:scheme|panel\s+scheme)|eidi\s+scheme|scheme\s+(?:registration|mein\s+(?:naam|registration))|share\s+(?:with|in)\s+\d+\s+(?:groups|friends)|\d+\s+groups?\s+(?:mein|me)\s+share|tax\s+refund|fbr\s+refund|nadra\s+agent|مفت\s+لیپ\s?ٹاپ|سولر\s+اسکیم|عیدی/gi,
+      'Advertises a free government scheme, refund or NADRA agent. Fake scheme pages collect CNIC and wallet numbers for fraud.'],
+    ['shop', 2, 'shop', /cod\s+(?:nahi|not\s+available|na\b)|no\s+(?:cash\s+on\s+delivery|cod)\b|cash\s+on\s+delivery\s+(?:nahi|not)|pehle\s+advance|advance\s+(?:bhej\w*|payment\s+first)|full\s+payment\s+(?:first|pehle)|کیش\s+آن\s+ڈیلیوری\s+نہیں/gi,
+      'An online seller wants full payment in advance and refuses cash on delivery. Fake shops take the money and vanish.'],
+    ['sextortion', 6, 'sextortion', /(?:your|aap\s+ki|teri|tumhari)\s+(?:private\s+|nangi\s+|gandi\s+)?(?:video|videos|pictures?|photos?|pics?|tasveer\w*)[\s\S]{0,60}?(?:viral|leak|family|contacts|ghar\s+walo|send\s+to|bhej\s+d(?:unga|oon)|post)|viral\s+kar\s+d(?:unga|ungi|enge|oon)|make\s+it\s+viral|i\s+have\s+your\s+(?:video|pictures?|photos?)|(?:video|tasveer)\s+mere\s+paas|وائرل\s+کر\s+دوں\s+گا|ویڈیو\s+میرے\s+پاس/gi,
+      'Threatens to share private videos or photos unless you pay. This is blackmail (sextortion); paying only brings more demands.'],
+    ['mule-bet', 4, 'mule', /account\s+(?:kiraye|kiraya|rent)|rent\s+(?:your\s+)?(?:bank\s+)?(?:account|wallet|sim)|(?:account|wallet|sim)\s+(?:use\s+karne\s+d\w*|for\s+rent)|use\s+your\s+(?:account|wallet|sim)|commission\s+(?:milega|for\s+using)|betting\s+app|online\s+(?:casino|betting|jua|gambling)|deposit\s+(?:karein|kar\w*|to)\s+(?:aur\s+)?(?:jeet|win|play|khel)\w*|بیٹنگ|جوا/gi,
+      'Asks to use your bank account, wallet or SIM for a commission, or pushes a betting app. Your account becomes a money-mule account and the case is filed against you.'],
     ['template', 1, 'template', /dear\s+(?:customer|user|valued|client|sir\/madam|account\s+holder)|valued\s+customer|respected\s+(?:customer|user)|kindly\s+(?:click|verify|update|pay)|!!+/gi,
       'Generic "Dear customer" or "kindly click" template wording. Real companies usually use your name and do not push you to click.']
   ];
@@ -122,7 +148,7 @@
 
     let score = flags.reduce((a, f) => a + f.w, 0);
     const has = id => flags.some(f => f.id === id);
-    const pressure = ['urgent', 'threat', 'prize', 'payment', 'aid', 'bank', 'pta', 'police', 'courier', 'fine', 'gulf', 'job'].some(x => flags.some(f => f.type === x));
+    const pressure = ['urgent', 'threat', 'prize', 'payment', 'aid', 'bank', 'pta', 'police', 'courier', 'fine', 'gulf', 'job', 'reversal', 'safeacct', 'family', 'emergency', 'loan', 'invest', 'visa', 'scheme', 'shop', 'mule'].some(x => flags.some(f => f.type === x));
     if (has('link') && pressure) {
       score += 2;
       flags.push({ id: 'combo', w: 2, type: 'link', say: 'A link combined with pressure, a prize or an official-sounding name: the classic phishing pattern.', hits: [] });
@@ -151,9 +177,22 @@
     gulf: ['Open the official app or website yourself (for example RTA, Absher). In the UAE you can report to Dubai Police eCrime (ecrime.ae) or Abu Dhabi Police\'s Aman service (8002626); in Saudi Arabia, forward scam SMS to 330330.', '', ''],
     boss: ['Call your boss on the number you already have. Urgent secret payments and gift cards are a classic CEO-fraud sign.', 'https://farsec.com.pk/guides/deepfake-ceo-fraud-protection/', 'Deepfake and CEO fraud'],
     job: ['Do not pay to join, and do not join "task" or "investment" groups. Real employers do not pay for likes.', '', ''],
+    reversal: ['Do not trust an SMS or a screenshot. Open your own bank or wallet app and check the balance. Send nothing back: if money really arrived, tell your bank and let it reverse the transfer. (Roman Urdu: Kuch wapis na bhejein, bank ko batayen.)', '', ''],
+    safeacct: ['No bank ever asks you to move money to a "safe account". Hang up and call the number on the back of your card yourself. (Roman Urdu: Call kaat dein, card ke peeche wala number khud milayen.)', '', ''],
+    remote: ['Never install AnyDesk, TeamViewer or any screen-sharing app because someone asked. If you already did, uninstall it, turn off the internet and call your bank at once.', 'https://farsec.com.pk/under-attack.html', 'Already clicked? First steps'],
+    family: ['Before sending money, call the person on their old number or check with family. (Roman Urdu: Paise bhejne se pehle purane number par call karein.)', 'https://farsec.com.pk/guides/whatsapp-account-hacked-business-pakistan/', 'WhatsApp account hacked? What to do'],
+    emergency: ['Hang up and call your relative yourself, then other family members. Do not send "chai pani" or any money over the phone. Agree a family secret word for emergencies. (Roman Urdu: Call kaat kar rishtedar ko khud call karein.)', '', ''],
+    loan: ['A loan that needs a fee first is a scam sign. Borrow only from SECP-licensed lenders and apps from the official Play Store or App Store.', '', ''],
+    apk: ['Do not install an app from an .apk file or link. Install apps only from the official Play Store or App Store. If you installed one, uninstall it and call your bank.', '', ''],
+    invest: ['"Guaranteed profit" is a scam sign. Deal only with SECP-licensed brokers and check them yourself on the SECP, PSX or PMEX lists.', '', ''],
+    visa: ['Use only a licensed Overseas Employment Promoter and check its licence with the Bureau of Emigration. Never pay visa fees into a personal account or wallet, and never hand your original passport to a stranger.', '', ''],
+    scheme: ['Government websites end in .gov.pk or .gop.pk: check any free scheme on the official website yourself. NADRA has no agents. Never send your CNIC and wallet number to register for a scheme.', '', ''],
+    shop: ['Do not pay an advance to an unknown page. Use cash on delivery or a secure payment method, check reviews and keep screenshots.', '', ''],
+    sextortion: ['This is not your fault. Do not pay: paying only brings more demands. Stop replying, keep screenshots as evidence and report it to the NCCIA cybercrime helpline 1799 straight away.', '', ''],
+    mule: ['Never let anyone use your bank account, wallet or SIM, even for a commission: the case is filed against you. Online betting apps are illegal in Pakistan.', '', ''],
     link: ['Do not tap the link. If you already entered a password or card details, change the password and call your bank at once.', 'https://farsec.com.pk/under-attack.html', 'Already clicked? First steps']
   };
-  const ORDER = ['otp', 'whatsapp', 'invoice', 'bank', 'boss', 'link', 'payment', 'aid', 'police', 'pta', 'fine', 'gulf', 'courier', 'job', 'prize', 'id'];
+  const ORDER = ['sextortion', 'emergency', 'reversal', 'safeacct', 'remote', 'otp', 'whatsapp', 'invoice', 'bank', 'family', 'boss', 'mule', 'apk', 'loan', 'invest', 'visa', 'scheme', 'shop', 'link', 'payment', 'aid', 'police', 'pta', 'fine', 'gulf', 'courier', 'job', 'prize', 'id'];
 
   function advice(types) {
     return ORDER.filter(t => types.has(t)).slice(0, 4).map(t => ADVICE[t]);
@@ -272,7 +311,7 @@
     const rd = el('span', 'check-dot', '!');
     rd.setAttribute('aria-hidden', 'true');
     const rb = el('div');
-    rb.appendChild(el('p', '', 'Report it. In Pakistan: the NCCIA cybercrime helpline 1799 or nccia.gov.pk, and your bank straight away if money or card details were involved. Then block the sender and delete the message.'));
+    rb.appendChild(el('p', '', 'Report it. In Pakistan: the NCCIA cybercrime helpline 1799 or nccia.gov.pk; scam calls and SMS to PTA on 0800-55055 or complaint.pta.gov.pk; and your bank straight away if money or card details were involved. Then block the sender and delete the message.'));
     rep.append(rd, rb);
     steps.appendChild(rep);
     out.appendChild(steps);

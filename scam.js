@@ -136,11 +136,11 @@
   }
 
   const ADVICE = {
-    otp: ['Do not send the code to anyone, not even someone who says they are from your bank, a courier or your family.', '/guides/whatsapp-account-hacked-business-pakistan/', 'How code scams take over accounts'],
-    whatsapp: ['Never share a WhatsApp code. Turn on two-step verification now: WhatsApp, Settings, Account, Two-step verification.', '/guides/whatsapp-account-hacked-business-pakistan/', 'WhatsApp account hacked? What to do'],
+    otp: ['Do not send the code to anyone, not even someone who says they are from your bank, a courier or your family.', 'https://farsec.com.pk/guides/whatsapp-account-hacked-business-pakistan/', 'How code scams take over accounts'],
+    whatsapp: ['Never share a WhatsApp code. Turn on two-step verification now: WhatsApp, Settings, Account, Two-step verification.', 'https://farsec.com.pk/guides/whatsapp-account-hacked-business-pakistan/', 'WhatsApp account hacked? What to do'],
     bank: ['Do not call any number in the message. Call your bank on the number printed on the back of your card. If you already shared a PIN or code, call the bank right now and ask them to block the card or account.', '', ''],
     id: ['Do not send a CNIC, Emirates ID or Iqama photo or number to an unknown sender.', '', ''],
-    invoice: ['Do not pay. Call the supplier on a number you already have (not the one in this message) and confirm the account details first.', '/guides/invoice-fraud-new-bank-account-pakistan/', 'Fake invoices and "new bank account" emails'],
+    invoice: ['Do not pay. Call the supplier on a number you already have (not the one in this message) and confirm the account details first.', 'https://farsec.com.pk/guides/invoice-fraud-new-bank-account-pakistan/', 'Fake invoices and "new bank account" emails'],
     payment: ['Do not send money, gift cards or wallet transfers to release a prize, parcel, job or refund.', '', ''],
     prize: ['Ignore prize and lucky-draw messages. A real prize never asks for a fee.', '', ''],
     aid: ['BISP messages come only from 8171. Check your status only through official BISP channels or the BISP helpline 0800-26477.', '', ''],
@@ -149,9 +149,9 @@
     courier: ['Track the parcel only in the courier\'s own app or website that you open yourself, or call the number on your receipt.', '', ''],
     fine: ['Check fines only on the official traffic authority website or app that you open yourself, never through an SMS link.', '', ''],
     gulf: ['Open the official app or website yourself (for example RTA, Absher). In the UAE you can report to Dubai Police eCrime (ecrime.ae) or Abu Dhabi Police\'s Aman service (8002626); in Saudi Arabia, forward scam SMS to 330330.', '', ''],
-    boss: ['Call your boss on the number you already have. Urgent secret payments and gift cards are a classic CEO-fraud sign.', '/guides/deepfake-ceo-fraud-protection/', 'Deepfake and CEO fraud'],
+    boss: ['Call your boss on the number you already have. Urgent secret payments and gift cards are a classic CEO-fraud sign.', 'https://farsec.com.pk/guides/deepfake-ceo-fraud-protection/', 'Deepfake and CEO fraud'],
     job: ['Do not pay to join, and do not join "task" or "investment" groups. Real employers do not pay for likes.', '', ''],
-    link: ['Do not tap the link. If you already entered a password or card details, change the password and call your bank at once.', '/under-attack.html', 'Already clicked? First steps']
+    link: ['Do not tap the link. If you already entered a password or card details, change the password and call your bank at once.', 'https://farsec.com.pk/under-attack.html', 'Already clicked? First steps']
   };
   const ORDER = ['otp', 'whatsapp', 'invoice', 'bank', 'boss', 'link', 'payment', 'aid', 'police', 'pta', 'fine', 'gulf', 'courier', 'job', 'prize', 'id'];
 
